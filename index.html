@@ -89,7 +89,7 @@
 
   /* Câu hỏi với nút "Không" chạy trốn */
   #answers { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align-items: center; min-height: 180px; }
-  #yes { transition: transform .3s; }
+  #yes { padding: .7em 1.6em; max-width: 100%; }
   #no { background: #5a536e; z-index: 4; touch-action: none; transition: left .2s, top .2s; }
   #no.run { position: fixed; }
 
@@ -440,7 +440,7 @@ function resetAsk() {
   $("no").className = "";
   $("no").textContent = "Không 🙈";
   $("no").style.left = $("no").style.top = "";
-  $("yes").style.transform = "";
+  $("yes").style.fontSize = "";
 }
 function escape(e) {
   e.preventDefault();
@@ -457,7 +457,7 @@ function escape(e) {
   while (++tries < 30 && Math.hypot(x + no.offsetWidth / 2 - (e.clientX || 0), y + no.offsetHeight / 2 - (e.clientY || 0)) < 180);
   no.style.left = x + "px";
   no.style.top = y + "px";
-  $("yes").style.transform = `scale(${Math.min(1 + escapes * .22, 2.3)})`;
+  $("yes").style.fontSize = Math.min(1 + escapes * .18, 1.9) + "rem";
 }
 ["pointerenter", "pointerdown", "click"].forEach(type => $("no").addEventListener(type, escape));
 $("toFinale").onclick = () => { resetAsk(); show("ask"); };
