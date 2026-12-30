@@ -321,6 +321,14 @@ function buildPhotos() {
     img.src = p.src;
     cap.textContent = p.caption;
     pic.appendChild(img);
+    if (i === 0) { // ghi chú chờ ở ảnh đầu tiên, tự biến mất khi ảnh tải xong
+      const note = document.createElement("span");
+      note.textContent = "Chị đợi tý nha, ship ảnh đến hơi lâu T-T";
+      note.style.padding = "0 16px";
+      img.alt = "";
+      pic.appendChild(note);
+      img.onload = () => note.remove();
+    }
     card.append(pic, cap);
     $("stack").appendChild(card);
   });
